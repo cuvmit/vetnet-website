@@ -2,7 +2,7 @@
 
 {#- Brand mark: placeholder "V" network logo. -#}
 {% macro logo_mark() -%}
-<svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="10" fill="#B31B1B"/><path d="M13 14l11 21 11-21M24 35V26" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="14" r="3.5" fill="#fff"/><circle cx="35" cy="14" r="3.5" fill="#fff"/><circle cx="24" cy="35" r="3.5" fill="#F6C9C4"/></svg>
+<img class="brand-mark" src="{{ SITEURL }}/images/vetnet-logo.png" alt="" width="245" height="177">
 {%- endmacro %}
 
 {#- Internal URL helper: u('/about/') -> "../about/" depending on page depth. -#}
@@ -49,6 +49,14 @@
 {%- if a.date_label is defined and a.date_label -%}{{ a.date_label }}{%- else -%}{{ a.date.strftime('%B') }} {{ a.date.day }}, {{ a.date.year }}{%- endif -%}
 {%- endmacro %}
 
+{% macro person_photo(p) -%}
+{%- if p.photo -%}
+<img class="person-photo" src="{{ SITEURL }}/images/{{ p.photo }}" alt="Photo of {{ p.name }}" width="72" height="72" loading="lazy">
+{%- else -%}
+<span class="person-photo person-photo--blank" role="img" aria-label="Photo of {{ p.name }} coming soon"></span>
+{%- endif -%}
+{%- endmacro %}
+
 {% macro person_card(p, show_founding=True) -%}
 <article class="person-card"
   data-name="{{ p.name|lower }}"
@@ -56,6 +64,8 @@
   data-team="{{ p.team or '' }}"
   data-sector="{{ p.sector }}"
   data-donor="{{ 'true' if p.data_donor else 'false' }}">
+  {{ person_photo(p) }}
+  <div class="person-body">
   <h3>{{ p.name }}</h3>
   <p class="person-title">{{ p.title }}</p>
   <p class="person-org">{{ p.org }}</p>
@@ -69,6 +79,7 @@
     {% if p.linkedin %}<a href="{{ p.linkedin }}" rel="noopener">LinkedIn</a>{% endif %}
   </p>
   {% endif %}
+  </div>
 </article>
 {%- endmacro %}
 
