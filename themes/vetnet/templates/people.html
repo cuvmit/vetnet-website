@@ -96,6 +96,7 @@
       {% for p in data.pis %}
       <li>
         <article class="pi-card">
+          {{ m.person_photo(p) }}
           <h3>{{ p.name }}</h3>
           <p class="small muted">{{ p.pi_label }}{% if p.team %} · {{ (data.teams|selectattr('id', 'equalto', p.team)|first).name }}{% endif %}</p>
           <p class="person-title">{{ p.title }}</p>

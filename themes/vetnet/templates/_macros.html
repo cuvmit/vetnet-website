@@ -49,6 +49,14 @@
 {%- if a.date_label is defined and a.date_label -%}{{ a.date_label }}{%- else -%}{{ a.date.strftime('%B') }} {{ a.date.day }}, {{ a.date.year }}{%- endif -%}
 {%- endmacro %}
 
+{% macro person_photo(p) -%}
+{%- if p.photo -%}
+<img class="person-photo" src="{{ SITEURL }}/images/{{ p.photo }}" alt="Photo of {{ p.name }}" width="72" height="72" loading="lazy">
+{%- else -%}
+<span class="person-photo person-photo--blank" role="img" aria-label="Photo of {{ p.name }} coming soon"></span>
+{%- endif -%}
+{%- endmacro %}
+
 {% macro person_card(p, show_founding=True) -%}
 <article class="person-card"
   data-name="{{ p.name|lower }}"
@@ -56,6 +64,8 @@
   data-team="{{ p.team or '' }}"
   data-sector="{{ p.sector }}"
   data-donor="{{ 'true' if p.data_donor else 'false' }}">
+  {{ person_photo(p) }}
+  <div class="person-body">
   <h3>{{ p.name }}</h3>
   <p class="person-title">{{ p.title }}</p>
   <p class="person-org">{{ p.org }}</p>
@@ -69,6 +79,7 @@
     {% if p.linkedin %}<a href="{{ p.linkedin }}" rel="noopener">LinkedIn</a>{% endif %}
   </p>
   {% endif %}
+  </div>
 </article>
 {%- endmacro %}
 

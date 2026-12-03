@@ -185,8 +185,8 @@ def check_home_stats():
     values = {re.sub(r"<.*?>", "", label).split(" ·")[0].replace("&amp;", "&"): value for value, label in found}
     expected = {
         "Collaborators": str(stats["collaborators"]),
-        "Partner universities": str(stats["universities"]),
-        "Industry & other partners": str(stats["industry_other"]),
+        "Summit participant universities": str(stats["universities"]),
+        "Industry & other summit participants": str(stats["industry_other"]),
         "Datasets": str(stats["datasets"]) if stats["datasets"] else "—",
         "Publication": str(stats["publications"]),
     }
